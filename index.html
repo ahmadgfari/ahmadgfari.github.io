@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="Ten years keeping websites online for other people. Now I build them from scratch too." />
 <meta name="twitter:image" content="https://ahmadgfari.github.io/assets/blew-banner.webp" />
 
-<script type="application/ld+json">
+<script type="application/ld+json" data-i18n="npfc.m2">
 {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -42,7 +42,20 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" />
 </noscript>
 
-<script>document.documentElement.className += ' js';</script>
+<script>
+(function () {
+  var d = document.documentElement;
+  d.className += ' js';
+  try {
+    var q = new URLSearchParams(location.search);
+    var t = q.get('theme') || localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+    var l = q.get('lang') || localStorage.getItem('lang');
+    if (!l && (navigator.language || '').toLowerCase().indexOf('id') === 0) l = 'id';
+    if (l === 'id') d.setAttribute('lang', 'id');
+  } catch (e) {}
+})();
+</script>
 <style>
 :root {
   --paper:      #EAEAE5;
@@ -59,8 +72,9 @@
   color-scheme: light;
 }
 
+/* system preference, unless the visitor has explicitly chosen light */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --paper:      #0F1512;
     --paper-deep: #151D18;
     --ink:        #E4E7E2;
@@ -71,6 +85,18 @@
     --rule-soft:  rgba(228, 231, 226, 0.11);
     color-scheme: dark;
   }
+}
+/* explicit choice always wins, in both directions */
+:root[data-theme="dark"] {
+    --paper:      #0F1512;
+    --paper-deep: #151D18;
+    --ink:        #E4E7E2;
+    --ink-soft:   #9AA79F;
+    --accent:     #86A996;
+    --accent-ink: #0F1512;
+    --rule:       rgba(228, 231, 226, 0.20);
+    --rule-soft:  rgba(228, 231, 226, 0.11);
+    color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -146,6 +172,26 @@ p.lead { color: var(--ink); font-size: clamp(1.08rem, 2.2vw, 1.3rem); }
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
 .btn-ghost:hover { border-color: var(--accent); opacity: 1; }
 .btn-sm { padding: 9px 16px; font-size: 12px; }
+
+.nav-tools { display: flex; align-items: center; gap: 8px; }
+/* the toggles do nothing without JavaScript, so do not offer them */
+html:not(.js) .tool { display: none; }
+.tool {
+  font-family: var(--sans); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.10em; text-transform: uppercase;
+  padding: 8px 10px; min-width: 42px;
+  background: transparent; color: var(--ink-soft);
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  cursor: pointer; transition: color .25s ease, border-color .25s ease;
+}
+.tool:hover { color: var(--ink); border-color: var(--accent); }
+.tool:active { transform: translateY(1px); }
+@media (max-width: 420px) {
+  .nav-tools { gap: 6px; }
+  .tool { padding: 7px 8px; min-width: 36px; letter-spacing: 0.06em; }
+  .btn-sm { padding: 8px 12px; font-size: 11px; }
+  .nav-name { font-size: 11.5px; letter-spacing: 0.04em; }
+}
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* ---------- rhythm ---------- */
@@ -271,12 +317,16 @@ footer { border-top: 1px solid var(--rule-soft); padding: 34px 0 46px; }
   <div class="wrap nav-inner">
     <a class="nav-name" href="#top">AHMAD GHIFARI</a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#practice">Practice</a>
-      <a href="#work">Work</a>
-      <a href="#operations">Hosting</a>
-      <a href="#record">Experience</a>
+      <a href="#practice" data-i18n="nav.practice">Practice</a>
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#operations" data-i18n="nav.hosting">Hosting</a>
+      <a href="#record" data-i18n="nav.experience">Experience</a>
     </nav>
-    <a class="btn btn-sm" href="#contact">Get in touch</a>
+    <div class="nav-tools">
+      <button class="tool" type="button" id="lang-toggle" aria-label="Ganti ke Bahasa Indonesia">ID</button>
+      <button class="tool" type="button" id="theme-toggle" aria-pressed="false">Dark</button>
+      <a class="btn btn-sm" href="#contact" data-i18n="cta.contact">Get in touch</a>
+    </div>
   </div>
 </header>
 
@@ -286,17 +336,17 @@ footer { border-top: 1px solid var(--rule-soft); padding: 34px 0 46px; }
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="reveal">
-        <span class="label">Websites, built and hosted</span>
-        <h1>I build the product, then I keep it <em>running</em>.</h1>
-        <p class="lead">Ten years keeping websites online for other people. Now I build them from scratch too.</p>
+        <span class="label" data-i18n="hero.eyebrow">Websites, built and hosted</span>
+        <h1 data-i18n="hero.h1">I build the product, then I keep it <em>running</em>.</h1>
+        <p class="lead" data-i18n="hero.lead">Ten years keeping websites online for other people. Now I build them from scratch too.</p>
         <div class="hero-cta">
-          <a class="btn" href="#contact">Get in touch</a>
-          <a class="btn btn-ghost" href="#work">See the work</a>
+          <a class="btn" href="#contact" data-i18n="cta.contact">Get in touch</a>
+          <a class="btn btn-ghost" href="#work" data-i18n="hero.cta2">See the work</a>
         </div>
       </div>
       <div class="plate reveal" aria-hidden="true">
         <span class="plate-mark">AG</span>
-        <span class="label plate-note">Since 2016</span>
+        <span class="label plate-note" data-i18n="plate.note">Since 2016</span>
       </div>
     </div>
   </section>
@@ -305,21 +355,21 @@ footer { border-top: 1px solid var(--rule-soft); padding: 34px 0 46px; }
   <section id="practice" class="divider">
     <div class="wrap practice">
       <div class="reveal">
-        <h2>One person, start to finish.</h2>
-        <p>Most projects need three suppliers: one to design it, one to build it, one to keep the servers running. I do all three, so nothing falls between them.</p>
+        <h2 data-i18n="practice.h2">One person, start to finish.</h2>
+        <p data-i18n="practice.p">Most projects need three suppliers: one to design it, one to build it, one to keep the servers running. I do all three, so nothing falls between them.</p>
       </div>
       <div class="practice-list">
         <div class="practice-item reveal">
-          <h3>Design and build it</h3>
-          <p>The pages your customers see, and the admin screens your team uses. Written as a real application, not a template export, so it can grow when the business does.</p>
+          <h3 data-i18n="practice.1h">Design and build it</h3>
+          <p data-i18n="practice.1p">The pages your customers see, and the admin screens your team uses. Written as a real application, not a template export, so it can grow when the business does.</p>
         </div>
         <div class="practice-item reveal">
-          <h3>Put it online</h3>
-          <p>I set up the servers and the release process. Every version is kept, so a bad update takes a minute to undo instead of a whole night.</p>
+          <h3 data-i18n="practice.2h">Put it online</h3>
+          <p data-i18n="practice.2p">I set up the servers and the release process. Every version is kept, so a bad update takes a minute to undo instead of a whole night.</p>
         </div>
         <div class="practice-item reveal">
-          <h3>Keep it safe</h3>
-          <p>Encryption, backups and alerts from the first day. I have handled outages at company scale, so I build to avoid them here.</p>
+          <h3 data-i18n="practice.3h">Keep it safe</h3>
+          <p data-i18n="practice.3p">Encryption, backups and alerts from the first day. I have handled outages at company scale, so I build to avoid them here.</p>
         </div>
       </div>
     </div>
@@ -328,7 +378,7 @@ footer { border-top: 1px solid var(--rule-soft); padding: 34px 0 46px; }
   <!-- ============ WORK: THE BLEW ID ============ -->
   <section id="work" class="divider">
     <div class="wrap">
-      <span class="label reveal">Selected work</span>
+      <span class="label reveal" data-i18n="work.eyebrow">Selected work</span>
       <div class="work work-flip" style="margin-top:34px">
         <div class="work-media reveal">
           <img src="assets/blew-banner.webp" width="742" height="739" alt="The Blew ID storefront banner: a printed short sleeve shirt on a stand in the brand's Bandung studio." loading="lazy" decoding="async" />
@@ -336,18 +386,18 @@ footer { border-top: 1px solid var(--rule-soft); padding: 34px 0 46px; }
         <div class="reveal">
           <h2>The Blew ID</h2>
           <div class="work-meta">
-            <span>Menswear commerce</span>
-            <span>Bandung, since 2017</span>
-            <span>Ships to six countries</span>
+            <span data-i18n="blew.m1">Menswear commerce</span>
+            <span data-i18n="blew.m2">Bandung, since 2017</span>
+            <span data-i18n="blew.m3">Ships to six countries</span>
           </div>
-          <p>A menswear label with two brands under one roof, The Blew and Yogi Studio. I built the shop: product pages, filters by brand and category, new arrival and sale views, and a homepage banner the team edits themselves. The page arrives ready to read, so even a slow phone sees the shop straight away.</p>
-          <p>The product photos are not rented from anyone. They sit on storage I run myself, on the brand's own domain, and every photo is saved in several sizes so a phone downloads a small one instead of the full desktop file.</p>
+          <p data-i18n="blew.p1">A menswear label with two brands under one roof, The Blew and Yogi Studio. I built the shop: product pages, filters by brand and category, new arrival and sale views, and a homepage banner the team edits themselves. The page arrives ready to read, so even a slow phone sees the shop straight away.</p>
+          <p data-i18n="blew.p2">The product photos are not rented from anyone. They sit on storage I run myself, on the brand's own domain, and every photo is saved in several sizes so a phone downloads a small one instead of the full desktop file.</p>
           <div class="stat-row">
-            <div class="stat"><b>2</b><span>Brands, one storefront</span></div>
-            <div class="stat"><b>6</b><span>Shipping markets</span></div>
-            <div class="stat"><b>750ms</b><span>Slow font load, removed</span></div>
+            <div class="stat"><b>2</b><span data-i18n="blew.s1">Brands, one storefront</span></div>
+            <div class="stat"><b>6</b><span data-i18n="blew.s2">Shipping markets</span></div>
+            <div class="stat"><b>750ms</b><span data-i18n="blew.s3">Slow font load, removed</span></div>
           </div>
-          <p style="margin-top:22px"><a class="btn btn-ghost btn-sm" href="https://www.theblewid.com" target="_blank" rel="noopener">Visit theblewid.com</a></p>
+          <p style="margin-top:22px"><a class="btn btn-ghost btn-sm" href="https://www.theblewid.com" target="_blank" rel="noopener" data-i18n="blew.cta">Visit theblewid.com</a></p>
         </div>
       </div>
     </div>
@@ -362,19 +412,19 @@ footer { border-top: 1px solid var(--rule-soft); padding: 34px 0 46px; }
       <div class="reveal">
         <h2>Nasabah Prioritas FC</h2>
         <div class="work-meta">
-          <span>Community platform</span>
+          <span data-i18n="npfc.m1">Community platform</span>
           <span>Bandung</span>
-          <span>Indonesian language</span>
+          <span data-i18n="npfc.m3">Indonesian language</span>
         </div>
-        <p>A weekend football community that needed a proper home instead of a group chat. The site carries the club identity, the match schedule and the way to join. It is built so Google can read it properly, and so a shared link looks right on WhatsApp, which is where the community actually lives.</p>
-        <p>The site still shows everything even when a phone blocks scripts. That plain version is the reason the club now turns up in search for the words people in Bandung actually type.</p>
+        <p data-i18n="npfc.p1">A weekend football community that needed a proper home instead of a group chat. The site carries the club identity, the match schedule and the way to join. It is built so Google can read it properly, and so a shared link looks right on WhatsApp, which is where the community actually lives.</p>
+        <p data-i18n="npfc.p2">The site still shows everything even when a phone blocks scripts. That plain version is the reason the club now turns up in search for the words people in Bandung actually type.</p>
           <div class="stat-row">
-            <div class="stat"><b>100+</b><span>Active players listed</span></div>
-            <div class="stat"><b>20+</b><span>Community matches</span></div>
-            <div class="stat"><b>4+</b><span>Venues across Bandung</span></div>
+            <div class="stat"><b>100+</b><span data-i18n="npfc.s1">Active players listed</span></div>
+            <div class="stat"><b>20+</b><span data-i18n="npfc.s2">Community matches</span></div>
+            <div class="stat"><b>4+</b><span data-i18n="npfc.s3">Venues across Bandung</span></div>
           </div>
-        <p style="font-size:15px; margin-top:6px">Numbers as published by the club on its own site.</p>
-        <p style="margin-top:16px"><a class="btn btn-ghost btn-sm" href="https://www.nasabahprioritas.com" target="_blank" rel="noopener">Visit nasabahprioritas.com</a></p>
+        <p style="font-size:15px; margin-top:6px" data-i18n="npfc.note">Numbers as published by the club on its own site.</p>
+        <p style="margin-top:16px"><a class="btn btn-ghost btn-sm" href="https://www.nasabahprioritas.com" target="_blank" rel="noopener" data-i18n="npfc.cta">Visit nasabahprioritas.com</a></p>
       </div>
     </div>
   </section>
@@ -382,98 +432,98 @@ footer { border-top: 1px solid var(--rule-soft); padding: 34px 0 46px; }
   <!-- ============ OPERATIONS ============ -->
   <section id="operations" class="divider">
     <div class="wrap">
-      <h2 class="reveal">Hosted the way I would host my own.</h2>
-      <p class="lead reveal" style="margin-top:16px">Both sites above already run this way.</p>
+      <h2 class="reveal" data-i18n="ops.h2">Hosted the way I would host my own.</h2>
+      <p class="lead reveal" style="margin-top:16px" data-i18n="ops.lead">Both sites above already run this way.</p>
 
       <div class="evidence">
         <div class="card reveal">
-          <span class="label">On every screen</span>
-          <h3>Designed for the phone first</h3>
+          <span class="label" data-i18n="ops.c1l">On every screen</span>
+          <h3 data-i18n="ops.c1h">Designed for the phone first</h3>
           <ul>
-            <li>Built at phone size first, then widened for tablet and desktop. The small screen is never the leftover</li>
-            <li>Photos arrive in phone sized versions, so visitors do not waste their data</li>
-            <li>Readable without pinching, with every button where a thumb can reach it</li>
+            <li data-i18n="ops.c1a">Built at phone size first, then widened for tablet and desktop. The small screen is never the leftover</li>
+            <li data-i18n="ops.c1b">Photos arrive in phone sized versions, so visitors do not waste their data</li>
+            <li data-i18n="ops.c1c">Readable without pinching, with every button where a thumb can reach it</li>
           </ul>
         </div>
         <div class="card reveal">
-          <span class="label">Safe to hand to customers</span>
-          <h3>Locked down by default</h3>
+          <span class="label" data-i18n="ops.c2l">Safe to hand to customers</span>
+          <h3 data-i18n="ops.c2h">Locked down by default</h3>
           <ul>
-            <li>Everything encrypted, and browsers are told never to open the site any other way</li>
-            <li>Nobody can hide your site inside their own page to trick your customers</li>
-            <li>The site asks for no location, no camera, nothing it does not need</li>
+            <li data-i18n="ops.c2a">Everything encrypted, and browsers are told never to open the site any other way</li>
+            <li data-i18n="ops.c2b">Nobody can hide your site inside their own page to trick your customers</li>
+            <li data-i18n="ops.c2c">The site asks for no location, no camera, nothing it does not need</li>
           </ul>
         </div>
         <div class="card reveal">
-          <span class="label">Quick to open</span>
-          <h3>Fast, and it stays fast</h3>
+          <span class="label" data-i18n="ops.c3l">Quick to open</span>
+          <h3 data-i18n="ops.c3h">Fast, and it stays fast</h3>
           <ul>
-            <li>Delivered from a server near the visitor, not from one machine in one country</li>
-            <li>The headline and main picture arrive first, everything else loads behind them</li>
-            <li>Nothing jumps around while the page loads, so nobody taps the wrong thing</li>
+            <li data-i18n="ops.c3a">Delivered from a server near the visitor, not from one machine in one country</li>
+            <li data-i18n="ops.c3b">The headline and main picture arrive first, everything else loads behind them</li>
+            <li data-i18n="ops.c3c">Nothing jumps around while the page loads, so nobody taps the wrong thing</li>
           </ul>
         </div>
       </div>
 
-      <p class="reveal" style="margin-top:30px; font-size:15.5px">Tested on theblewid.com with Google Lighthouse, on a desktop connection: 98 out of 100 for speed, main content on screen in 0.9 seconds, nothing shifting while it loads. You can run the same test yourself.</p>
+      <p class="reveal" style="margin-top:30px; font-size:15.5px" data-i18n="ops.note">Tested on theblewid.com with Google Lighthouse, on a desktop connection: 98 out of 100 for speed, main content on screen in 0.9 seconds, nothing shifting while it loads. You can run the same test yourself.</p>
     </div>
   </section>
 
   <!-- ============ RECORD ============ -->
   <section id="record" class="divider">
     <div class="wrap">
-      <h2 class="reveal">Where this comes from.</h2>
-      <p class="lead reveal" style="margin-top:16px">The two projects above are recent. The habits behind them are not.</p>
+      <h2 class="reveal" data-i18n="rec.h2">Where this comes from.</h2>
+      <p class="lead reveal" style="margin-top:16px" data-i18n="rec.lead">The two projects above are recent. The habits behind them are not.</p>
 
       <div class="timeline">
         <div class="tl-row reveal">
-          <div class="tl-year">2024 to present</div>
+          <div class="tl-year" data-i18n="rec.y1">2024 to present</div>
           <div class="tl-role">DevSecOps Manager, 99 Group, Singapore
-            <span>I lead the regional infrastructure team. I run the response when production breaks, and I cut the cloud bill by 55 percent in one quarter.</span>
+            <span data-i18n="rec.d1">I lead the regional infrastructure team. I run the response when production breaks, and I cut the cloud bill by 55 percent in one quarter.</span>
           </div>
         </div>
         <div class="tl-row reveal">
-          <div class="tl-year">2022 to 2024</div>
+          <div class="tl-year" data-i18n="rec.y2">2022 to 2024</div>
           <div class="tl-role">DevSecOps Lead, 99 Group, Singapore
-            <span>Keeping production online, reviewing how systems get built, and hiring the team that runs them.</span>
+            <span data-i18n="rec.d2">Keeping production online, reviewing how systems get built, and hiring the team that runs them.</span>
           </div>
         </div>
         <div class="tl-row reveal">
-          <div class="tl-year">2020 to 2022</div>
+          <div class="tl-year" data-i18n="rec.y3">2020 to 2022</div>
           <div class="tl-role">Infrastructure and DevOps Engineer, 99 Group, Singapore
-            <span>Built the core platform across Google Cloud and AWS, automated the deployments, and took the waste out of the bill.</span>
+            <span data-i18n="rec.d3">Built the core platform across Google Cloud and AWS, automated the deployments, and took the waste out of the bill.</span>
           </div>
         </div>
         <div class="tl-row reveal">
-          <div class="tl-year">2019 to 2020</div>
+          <div class="tl-year" data-i18n="rec.y4">2019 to 2020</div>
           <div class="tl-role">DevOps Engineer, Otten Coffee Indonesia
-            <span>Ran the production systems for a national coffee retailer.</span>
+            <span data-i18n="rec.d4">Ran the production systems for a national coffee retailer.</span>
           </div>
         </div>
         <div class="tl-row reveal">
-          <div class="tl-year">2016 to 2019</div>
-          <div class="tl-role">System and network engineering, Harmonix Teknologi and Data Aksara Sangkuriang
-            <span>Ran data centre systems for pharmacy checkout software, and prepared companies for ISO 27001 and Indonesian financial regulator audits.</span>
+          <div class="tl-year" data-i18n="rec.y5">2016 to 2019</div>
+          <div class="tl-role" data-i18n="rec.r5">System and network engineering, Harmonix Teknologi and Data Aksara Sangkuriang
+            <span data-i18n="rec.d5">Ran data centre systems for pharmacy checkout software, and prepared companies for ISO 27001 and Indonesian financial regulator audits.</span>
           </div>
         </div>
       </div>
 
       <div class="kit">
         <div class="kit-group reveal">
-          <span class="label">Cloud and orchestration</span>
+          <span class="label" data-i18n="kit.1l">Cloud and orchestration</span>
           <p>AWS, Google Cloud, Alibaba Cloud, Tencent Cloud. Kubernetes, Docker, ECS.</p>
         </div>
         <div class="kit-group reveal">
-          <span class="label">Delivery</span>
+          <span class="label" data-i18n="kit.2l">Delivery</span>
           <p>Terraform, Ansible, ArgoCD, FluxCD, Jenkins, Cloud Build, Travis CI.</p>
         </div>
         <div class="kit-group reveal">
-          <span class="label">Edge and data</span>
+          <span class="label" data-i18n="kit.3l">Edge and data</span>
           <p>Cloudflare, Fastly, CloudFront. PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch.</p>
         </div>
         <div class="kit-group reveal">
-          <span class="label">Security and observability</span>
-          <p>Infrastructure hardening, OWASP Top 10, SOC 2, ISO 27001 and 27002. Grafana, Loki, VictoriaMetrics, distributed tracing.</p>
+          <span class="label" data-i18n="kit.4l">Security and observability</span>
+          <p data-i18n="kit.4p">Infrastructure hardening, OWASP Top 10, SOC 2, ISO 27001 and 27002. Grafana, Loki, VictoriaMetrics, distributed tracing.</p>
         </div>
       </div>
     </div>
@@ -483,11 +533,11 @@ footer { border-top: 1px solid var(--rule-soft); padding: 34px 0 46px; }
   <section id="contact">
     <div class="wrap">
       <div class="contact-panel reveal">
-        <span class="label">Taking on new work</span>
-        <h2 style="margin-top:16px">Tell me what you want to build.</h2>
-        <p>A shop, a community site, an internal tool. I will tell you straight what it takes to build, and what it costs to run every month.</p>
+        <span class="label" data-i18n="contact.label">Taking on new work</span>
+        <h2 style="margin-top:16px" data-i18n="contact.h2">Tell me what you want to build.</h2>
+        <p data-i18n="contact.p">A shop, a community site, an internal tool. I will tell you straight what it takes to build, and what it costs to run every month.</p>
         <div class="contact-actions">
-          <a class="btn" href="mailto:ahmadgfari@gmail.com">Get in touch</a>
+          <a class="btn" href="mailto:ahmadgfari@gmail.com" data-i18n="cta.contact">Get in touch</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/ahmadgfari" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
@@ -523,6 +573,169 @@ footer { border-top: 1px solid var(--rule-soft); padding: 34px 0 46px; }
     el.style.transitionDelay = (Math.min(i % 4, 3) * 60) + 'ms';
     io.observe(el);
   });
+})();
+</script>
+
+<script>
+/* Indonesian copy. English lives in the HTML, so the page still reads fully
+   with JavaScript disabled and search engines index one canonical language. */
+(function () {
+  var ID = {
+    "nav.practice": "Cara Kerja",
+    "nav.work": "Proyek",
+    "nav.hosting": "Hosting",
+    "nav.experience": "Pengalaman",
+    "cta.contact": "Hubungi Saya",
+
+    "hero.eyebrow": "Website, dibangun dan dihosting",
+    "hero.h1": "Saya bangun, saya juga yang <em>menjaganya</em>.",
+    "hero.lead": "Sepuluh tahun menjaga website orang lain tetap online. Sekarang saya juga membangunnya dari nol.",
+    "hero.cta2": "Lihat Proyek",
+    "plate.note": "Sejak 2016",
+
+    "practice.h2": "Satu orang, dari awal sampai akhir.",
+    "practice.p": "Kebanyakan proyek butuh tiga pihak: satu untuk mendesain, satu untuk membangun, satu untuk menjaga servernya. Saya kerjakan ketiganya, jadi tidak ada yang tercecer di antaranya.",
+    "practice.1h": "Desain dan bangun",
+    "practice.1p": "Halaman yang dilihat pelanggan Anda, dan halaman admin yang dipakai tim Anda. Ditulis sebagai aplikasi sungguhan, bukan hasil ekspor template, jadi bisa ikut tumbuh bersama bisnisnya.",
+    "practice.2h": "Naikkan ke online",
+    "practice.2p": "Saya siapkan server dan proses rilisnya. Setiap versi disimpan, jadi update yang bermasalah cukup semenit untuk dikembalikan, bukan semalaman.",
+    "practice.3h": "Jaga tetap aman",
+    "practice.3p": "Enkripsi, backup, dan alert sejak hari pertama. Saya pernah menangani gangguan produksi skala perusahaan, jadi di sini saya bangun supaya hal itu tidak terjadi.",
+
+    "work.eyebrow": "Proyek Pilihan",
+    "blew.m1": "Fashion pria",
+    "blew.m2": "Bandung, sejak 2017",
+    "blew.m3": "Kirim ke enam negara",
+    "blew.p1": "Label fashion pria dengan dua merek dalam satu atap, The Blew dan Yogi Studio. Saya bangun tokonya: halaman produk, filter per merek dan kategori, tampilan new arrival dan sale, serta banner beranda yang bisa diganti sendiri oleh timnya. Halamannya sudah siap dibaca begitu terbuka, jadi HP yang lambat pun langsung melihat tokonya.",
+    "blew.p2": "Foto produknya tidak menyewa layanan pihak lain. Semuanya ada di penyimpanan yang saya kelola sendiri, di domain milik mereknya, dan setiap foto disimpan dalam beberapa ukuran supaya HP mengunduh versi kecil, bukan file desktop penuh.",
+    "blew.s1": "Merek, satu toko",
+    "blew.s2": "Negara tujuan kirim",
+    "blew.s3": "Font lambat, dihapus",
+    "blew.cta": "Kunjungi theblewid.com",
+
+    "npfc.m1": "Platform komunitas",
+    "npfc.m2": "Bandung",
+    "npfc.m3": "Berbahasa Indonesia",
+    "npfc.p1": "Komunitas sepak bola akhir pekan yang butuh rumah sendiri, bukan sekadar grup chat. Situsnya memuat identitas klub, jadwal main, dan cara bergabung. Dibangun supaya bisa dibaca Google dengan benar, dan supaya tautannya tampil rapi saat dibagikan di WhatsApp, tempat komunitasnya benar-benar hidup.",
+    "npfc.p2": "Situsnya tetap menampilkan seluruh isinya walau skrip diblokir di HP. Versi sederhana itulah alasan klub ini sekarang muncul di pencarian untuk kata-kata yang benar-benar diketik orang Bandung.",
+    "npfc.s1": "Pemain aktif terdaftar",
+    "npfc.s2": "Pertandingan komunitas",
+    "npfc.s3": "Venue di Bandung",
+    "npfc.note": "Angka sesuai yang dipublikasikan klub di situsnya sendiri.",
+    "npfc.cta": "Kunjungi nasabahprioritas.com",
+
+    "ops.h2": "Dihosting seperti saya menghosting milik saya sendiri.",
+    "ops.lead": "Kedua situs di atas sudah berjalan seperti ini.",
+    "ops.c1l": "Di semua layar",
+    "ops.c1h": "Didesain untuk HP lebih dulu",
+    "ops.c1a": "Disusun dulu di ukuran HP, baru dilebarkan untuk tablet dan desktop. Layar kecil tidak pernah jadi sisa",
+    "ops.c1b": "Foto dikirim dalam ukuran HP, jadi pengunjung tidak membuang kuota",
+    "ops.c1c": "Terbaca tanpa perlu dizoom, dengan setiap tombol berada dalam jangkauan jempol",
+    "ops.c2l": "Aman diberikan ke pelanggan",
+    "ops.c2h": "Terkunci sejak awal",
+    "ops.c2a": "Semuanya terenkripsi, dan browser diberi tahu untuk tidak pernah membuka situs ini dengan cara lain",
+    "ops.c2b": "Tidak ada yang bisa menyembunyikan situs Anda di dalam halaman mereka untuk menipu pelanggan Anda",
+    "ops.c2c": "Situs ini tidak meminta lokasi, tidak meminta kamera, tidak meminta apa pun yang tidak diperlukan",
+    "ops.c3l": "Cepat dibuka",
+    "ops.c3h": "Cepat, dan tetap cepat",
+    "ops.c3a": "Dikirim dari server yang dekat dengan pengunjung, bukan dari satu mesin di satu negara",
+    "ops.c3b": "Judul dan gambar utama muncul lebih dulu, sisanya menyusul di belakangnya",
+    "ops.c3c": "Tidak ada yang meloncat saat halaman dimuat, jadi tidak ada yang salah tekan",
+    "ops.note": "Diuji di theblewid.com dengan Google Lighthouse, pada koneksi desktop: 98 dari 100 untuk kecepatan, konten utama tampil dalam 0,9 detik, tanpa pergeseran tata letak. Anda bisa menjalankan tes yang sama sendiri.",
+
+    "rec.h2": "Dari mana semua ini datang.",
+    "rec.lead": "Dua proyek di atas memang baru. Kebiasaan di baliknya tidak.",
+    "rec.y1": "2024 sampai sekarang",
+    "rec.y2": "2022 sampai 2024",
+    "rec.y3": "2020 sampai 2022",
+    "rec.y4": "2019 sampai 2020",
+    "rec.y5": "2016 sampai 2019",
+    "rec.d1": "Saya memimpin tim infrastruktur regional. Saya yang memimpin penanganan saat produksi bermasalah, dan saya memangkas biaya cloud 55 persen dalam satu kuartal.",
+    "rec.d2": "Menjaga produksi tetap online, meninjau cara sistem dibangun, dan merekrut tim yang menjalankannya.",
+    "rec.d3": "Membangun platform inti di Google Cloud dan AWS, mengotomatiskan deployment, dan membuang pemborosan dari tagihannya.",
+    "rec.d4": "Menjalankan sistem produksi untuk peritel kopi nasional.",
+    "rec.r5": "Teknik sistem dan jaringan, Harmonix Teknologi dan Data Aksara Sangkuriang",
+    "rec.d5": "Menjalankan sistem data center untuk aplikasi kasir apotek, dan menyiapkan perusahaan menghadapi audit ISO 27001 dan regulator keuangan Indonesia.",
+
+    "kit.1l": "Cloud dan orkestrasi",
+    "kit.2l": "Rilis dan otomatisasi",
+    "kit.3l": "Edge dan data",
+    "kit.4l": "Keamanan dan observability",
+    "kit.4p": "Hardening infrastruktur, OWASP Top 10, SOC 2, ISO 27001 dan 27002. Grafana, Loki, VictoriaMetrics, distributed tracing.",
+
+    "contact.label": "Sedang menerima proyek baru",
+    "contact.h2": "Ceritakan apa yang ingin Anda bangun.",
+    "contact.p": "Toko online, situs komunitas, atau alat internal. Saya akan bilang apa adanya: apa yang dibutuhkan untuk membangunnya, dan berapa biayanya tiap bulan."
+  };
+
+  var TITLE = {
+    en: "Ahmad Ghifari - I build websites and keep them running",
+    id: "Ahmad Ghifari - Saya bangun website dan menjaganya tetap jalan"
+  };
+  var THEME_LABEL = { en: { dark: "Dark", light: "Light" }, id: { dark: "Gelap", light: "Terang" } };
+  var LANG_LABEL  = { en: "ID", id: "EN" };
+  var LANG_ARIA   = { en: "Ganti ke Bahasa Indonesia", id: "Switch to English" };
+
+  var root = document.documentElement;
+  var nodes = document.querySelectorAll('[data-i18n]');
+  var EN = {};
+  nodes.forEach(function (el) { EN[el.getAttribute('data-i18n')] = el.innerHTML; });
+
+  var langBtn = document.getElementById('lang-toggle');
+  var themeBtn = document.getElementById('theme-toggle');
+
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  function applyLang(lang) {
+    var dict = lang === 'id' ? ID : EN;
+    nodes.forEach(function (el) {
+      var v = dict[el.getAttribute('data-i18n')];
+      if (v != null) el.innerHTML = v;
+    });
+    root.setAttribute('lang', lang);
+    document.title = TITLE[lang];
+    langBtn.textContent = LANG_LABEL[lang];
+    langBtn.setAttribute('aria-label', LANG_ARIA[lang]);
+    paintThemeLabel();
+  }
+
+  function currentTheme() {
+    var set = root.getAttribute('data-theme');
+    if (set) return set;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function paintThemeLabel() {
+    var lang = root.getAttribute('lang') === 'id' ? 'id' : 'en';
+    var dark = currentTheme() === 'dark';
+    // the button names the mode it switches TO
+    themeBtn.textContent = THEME_LABEL[lang][dark ? 'light' : 'dark'];
+    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+
+  langBtn.addEventListener('click', function () {
+    var next = root.getAttribute('lang') === 'id' ? 'en' : 'id';
+    applyLang(next);
+    store('lang', next);
+  });
+
+  themeBtn.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    store('theme', next);
+    paintThemeLabel();
+  });
+
+  // follow the system while the visitor has made no explicit choice
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+    if (!root.getAttribute('data-theme')) paintThemeLabel();
+  });
+
+  var q = new URLSearchParams(location.search);
+  var startLang = q.get('lang') || read('lang');
+  if (!startLang && (navigator.language || '').toLowerCase().indexOf('id') === 0) startLang = 'id';
+  applyLang(startLang === 'id' ? 'id' : 'en');
 })();
 </script>
 </body>
