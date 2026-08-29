@@ -383,37 +383,39 @@ footer { border-top: 1px solid var(--rule-soft); padding: 34px 0 46px; }
   <section id="operations" class="divider">
     <div class="wrap">
       <h2 class="reveal">Hosted the way I would host my own.</h2>
-      <p class="lead reveal" style="margin-top:16px">Both sites above run on the same standard. Anyone can verify it from the response headers today.</p>
+      <p class="lead reveal" style="margin-top:16px">Both sites above run on this standard today, and none of it costs extra later.</p>
 
       <div class="evidence">
         <div class="card reveal">
-          <span class="label">Transport and edge</span>
-          <h3>Nothing travels in the clear</h3>
+          <span class="label">On every screen</span>
+          <h3>Designed for the phone first</h3>
           <ul>
-            <li>HTTPS enforced, with HSTS set to two years, subdomains included and preload requested</li>
-            <li>Cloudflare in front of both origins, HTTP/3 enabled, cached at the edge nearest the visitor</li>
-            <li>Origin servers never exposed directly to the public internet</li>
+            <li>Laid out at phone width first, then opened up for tablets and desktops, so the small screen is never the leftover</li>
+            <li>Photos are delivered in phone sized versions, so nobody burns their data plan on a desktop image</li>
+            <li>Readable without pinching, and every button sits where a thumb can reach it</li>
           </ul>
         </div>
         <div class="card reveal">
-          <span class="label">Response hardening</span>
-          <h3>The browser is told what to refuse</h3>
+          <span class="label">Safe to hand to customers</span>
+          <h3>Locked down by default</h3>
           <ul>
-            <li>Content Security Policy restricting who may frame the site</li>
-            <li><code>X-Frame-Options</code>, <code>X-Content-Type-Options</code> and XSS protection headers set on every response</li>
-            <li>Referrer policy limited to origin, and a permissions policy that denies geolocation outright</li>
+            <li>Every page encrypted, and browsers are instructed to refuse any unencrypted version of the site</li>
+            <li>Protected against being embedded inside someone else's page to trick your customers</li>
+            <li>The site asks for no location, no camera and no permission it does not genuinely need</li>
           </ul>
         </div>
         <div class="card reveal">
-          <span class="label">Assets and delivery</span>
-          <h3>Fast because it is engineered, not guessed</h3>
+          <span class="label">Quick to open</span>
+          <h3>Fast, and it stays fast</h3>
           <ul>
-            <li>Self hosted object storage for media, fronted by a CDN on a dedicated asset domain</li>
-            <li>Responsive WebP variants, priority hints and preloaded hero imagery</li>
-            <li>Code split bundles with content hashed filenames, so a deploy never serves a stale mix</li>
+            <li>Served from the network point nearest the visitor rather than one machine in one country</li>
+            <li>The headline and main image arrive first, everything else loads behind them</li>
+            <li>Nothing jumps around while the page settles, so nobody taps the wrong thing</li>
           </ul>
         </div>
       </div>
+
+      <p class="reveal" style="margin-top:30px; font-size:15.5px">Measured on theblewid.com with Google Lighthouse, desktop profile: 98 out of 100 for performance, main content painted in 0.9 seconds, zero layout shift. Anyone can run the same test.</p>
     </div>
   </section>
 
